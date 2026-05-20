@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TerraShop | Premium Land Sale Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0B462A',
+            emeraldSoft: '#12613B',
+            gold: '#D4AF37',
+            offwhite: '#F9FBF9',
+            charcoal: '#102018',
+            muted: '#6F7D73',
+            sage: '#DDE8DF'
+          },
+          boxShadow: {
+            premium: '0 24px 70px rgba(11, 70, 42, 0.16)',
+            soft: '0 18px 45px rgba(16, 32, 24, 0.10)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 py-4">
+    <nav class="max-w-7xl mx-auto glass rounded-full px-5 md:px-7 py-3 flex items-center justify-between shadow-soft">
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-emeraldDeep flex items-center justify-center text-gold font-black">T</div>
+        <span class="serif text-2xl font-bold text-emeraldDeep">TerraShop</span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8 text-sm font-semibold text-charcoal">
+        <a href="#home" class="hover:text-emeraldDeep">Home</a>
+        <a href="#featured" class="hover:text-emeraldDeep">Featured</a>
+        <a href="#explore" class="hover:text-emeraldDeep">Map View</a>
+        <a href="#details" class="hover:text-emeraldDeep">Details</a>
+        <a href="#contact" class="hover:text-emeraldDeep">Contact</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-3">
+        <button class="px-5 py-2.5 rounded-full font-bold text-emeraldDeep hover:bg-sage transition">Login</button>
+        <button class="btn-gold px-6 py-2.5 rounded-full font-bold">Book Visit</button>
+      </div>
+
+      <button id="menuBtn" class="lg:hidden w-10 h-10 rounded-full bg-emeraldDeep text-white">☰</button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden max-w-7xl mx-auto glass rounded-3xl mt-3 p-5 shadow-premium lg:hidden">
+      <div class="grid gap-3 font-semibold">
+        <a href="#home">Home</a>
+        <a href="#featured">Featured Lands</a>
+        <a href="#explore">Explore Map</a>
+        <a href="#details">Land Details</a>
+        <button class="btn-gold rounded-full py-3 font-bold mt-2">Book Site Visit</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div id="heroBg" class="hero-bg absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 pt-32 text-center text-white">
+      <span class="inline-flex items-center gap-2 glass text-emeraldDeep px-5 py-2 rounded-full font-bold text-sm mb-7">
+        <span class="w-2 h-2 rounded-full bg-gold"></span> Verified Premium Land Investments
+      </span>
+
+      <h1 class="serif text-5xl md:text-7xl lg:text-8xl font-bold leading-tight">
+        Invest in the Earth.<br>Own Your Tomorrow.
+      </h1>
+
+      <p class="max-w-2xl mx-auto mt-6 text-lg md:text-xl text-white/90">
+        Discover verified residential, commercial, and agricultural land plots with clear deeds, premium locations, and flexible payment plans.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#featured" class="btn-gold px-8 py-4 rounded-full font-extrabold">Explore Lands</a>
+        <a href="#contact" class="glass px-8 py-4 rounded-full font-extrabold text-emeraldDeep">Free Consultation</a>
+      </div>
+
+      <div class="glass text-charcoal mt-14 rounded-[32px] p-4 md:p-5 shadow-premium max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end text-left">
+          <label>
+            <span class="text-sm font-bold text-muted">Location</span>
+            <select class="mt-2 w-full rounded-2xl bg-white/80 border border-sage px-4 py-4 font-semibold outline-none">
+              <option>Colombo District</option>
+              <option>Gampaha</option>
+              <option>Kandy</option>
+              <option>Kurunegala</option>
+            </select>
+          </label>
+
+          <label>
+            <span class="text-sm font-bold text-muted">Budget</span>
+            <input id="budgetSlider" type="range" min="1" max="25" value="8" class="mt-5 w-full accent-emeraldDeep">
+            <div class="font-extrabold text-emeraldDeep mt-1">Up to LKR <span id="budgetValue">8</span>M</div>
+          </label>
+
+          <label>
+            <span class="text-sm font-bold text-muted">Land Type</span>
+            <select class="mt-2 w-full rounded-2xl bg-white/80 border border-sage px-4 py-4 font-semibold outline-none">
+              <option>Residential</option>
+              <option>Commercial</option>
+              <option>Agricultural</option>
+            </select>
+          </label>
+
+          <button class="btn-primary rounded-2xl px-7 py-4 font-extrabold">Search Lands</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-5 -mt-10 relative z-20">
+    <div class="glass rounded-[32px] shadow-premium grid grid-cols-2 md:grid-cols-4 gap-4 p-6 md:p-8 text-center">
+      <div><h3 class="text-3xl font-black text-emeraldDeep">500+</h3><p class="font-semibold text-muted">Verified Plots</p></div>
+      <div><h3 class="text-3xl font-black text-emeraldDeep">98%</h3><p class="font-semibold text-muted">Clear Deeds</p></div>
+      <div><h3 class="text-3xl font-black text-emeraldDeep">24/7</h3><p class="font-semibold text-muted">Agent Support</p></div>
+      <div><h3 class="text-3xl font-black text-emeraldDeep">0%</h3><p class="font-semibold text-muted">Hidden Fees</p></div>
+    </div>
+  </section>
+
+  <section class="py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 mb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+      <div>
+        <p class="text-gold font-extrabold uppercase tracking-widest text-sm">Cinematic Property Views</p>
+        <h2 class="serif text-4xl md:text-6xl font-bold text-emeraldDeep mt-2">Explore land visually</h2>
+      </div>
+      <p class="max-w-md text-muted font-medium">Smooth auto-scrolling visuals help buyers quickly feel the environment before viewing full details.</p>
+    </div>
+
+    <div class="gallery-track px-5">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=900&q=80" alt="">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80" alt="">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="">
+      <img class="gallery-img" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="">
+    </div>
+  </section>
+
+  <section id="featured" class="max-w-7xl mx-auto px-5 py-10 md:py-20">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <p class="text-gold font-extrabold uppercase tracking-widest text-sm">Clear Deeds Verified</p>
+      <h2 class="serif text-4xl md:text-6xl font-bold text-emeraldDeep mt-2">Featured land schemes</h2>
+      <p class="text-muted mt-5 text-lg">Premium plots with transparent prices, clear documentation, and verified infrastructure.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <article class="land-card glass rounded-[32px] overflow-hidden shadow-soft transition-all duration-300">
+        <div class="relative h-64 overflow-hidden">
+          <img class="card-img w-full h-full object-cover transition duration-500" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="">
+          <span class="badge">Clear Deeds Verified</span>
+          <button class="heart">♡</button>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <h3 class="serif text-2xl font-bold">Emerald Valley Estate</h3>
+              <p class="text-muted font-medium">Homagama, Colombo</p>
+            </div>
+            <p class="font-black text-emeraldDeep">LKR 2.8M</p>
+          </div>
+          <p class="mt-4 text-muted">12–20 perch residential plots with carpeted road access.</p>
+          <div class="quick-specs mt-5 grid grid-cols-2 gap-3 text-sm font-bold text-emeraldDeep">
+            <span>💧 Water</span><span>⚡ 3-Phase</span><span>🛣 Road</span><span>📄 Deeds</span>
+          </div>
+          <a href="#details" class="btn-primary mt-6 block text-center rounded-2xl py-3 font-extrabold">View Details</a>
+        </div>
+      </article>
+
+      <article class="land-card glass rounded-[32px] overflow-hidden shadow-soft transition-all duration-300">
+        <div class="relative h-64 overflow-hidden">
+          <img class="card-img w-full h-full object-cover transition duration-500" src="https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=900&q=80" alt="">
+          <span class="badge">Premium Location</span>
+          <button class="heart">♡</button>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <h3 class="serif text-2xl font-bold">Golden Ridge Plots</h3>
+              <p class="text-muted font-medium">Kadawatha, Gampaha</p>
+            </div>
+            <p class="font-black text-emeraldDeep">LKR 3.4M</p>
+          </div>
+          <p class="mt-4 text-muted">Close to highway, suitable for residential and investment use.</p>
+          <div class="quick-specs mt-5 grid grid-cols-2 gap-3 text-sm font-bold text-emeraldDeep">
+            <span>🏙 Town</span><span>⚡ Power</span><span>🛣 Highway</span><span>💰 Finance</span>
+          </div>
+          <a href="#details" class="btn-primary mt-6 block text-center rounded-2xl py-3 font-extrabold">View Details</a>
+        </div>
+      </article>
+
+      <article class="land-card glass rounded-[32px] overflow-hidden shadow-soft transition-all duration-300">
+        <div class="relative h-64 overflow-hidden">
+          <img class="card-img w-full h-full object-cover transition duration-500" src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="">
+          <span class="badge">New Release</span>
+          <button class="heart">♡</button>
+        </div>
+        <div class="p-6">
+          <div class="flex justify-between items-start gap-4">
+            <div>
+              <h3 class="serif text-2xl font-bold">Green Orchard Lands</h3>
+              <p class="text-muted font-medium">Kurunegala</p>
+            </div>
+            <p class="font-black text-emeraldDeep">LKR 1.9M</p>
+          </div>
+          <p class="mt-4 text-muted">Agricultural-friendly land with peaceful green surroundings.</p>
+          <div class="quick-specs mt-5 grid grid-cols-2 gap-3 text-sm font-bold text-emeraldDeep">
+            <span>🌿 Green</span><span>💧 Water</span><span>🚗 Access</span><span>📄 Legal</span>
+          </div>
+          <a href="#details" class="btn-primary mt-6 block text-center rounded-2xl py-3 font-extrabold">View Details</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="explore" class="py-24 bg-emeraldDeep text-white">
+    <div class="max-w-7xl mx-auto px-5 mb-12">
+      <p class="text-gold font-extrabold uppercase tracking-widest text-sm">Split Screen Search</p>
+      <h2 class="serif text-4xl md:text-6xl font-bold mt-2">Explore lands by map</h2>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-8">
+      <div class="map-bg rounded-[36px] min-h-[560px] shadow-premium p-6 relative">
+        <div class="map-line" style="width:55%; top:22%; left:8%; transform:rotate(18deg)"></div>
+        <div class="map-line" style="width:70%; top:58%; left:14%; transform:rotate(-24deg)"></div>
+        <div class="map-line" style="width:42%; top:76%; left:48%; transform:rotate(35deg)"></div>
+        <div class="pin active" style="top:32%; left:36%">LKR 2.8M</div>
+        <div class="pin" style="top:62%; left:58%">LKR 3.4M</div>
+        <div class="pin" style="top:48%; left:76%">LKR 1.9M</div>
+        <div class="absolute bottom-6 left-6 right-6 glass rounded-[28px] p-5 text-charcoal">
+          <h3 class="serif text-2xl font-bold text-emeraldDeep">Selected: Emerald Valley Estate</h3>
+          <p class="text-muted mt-1">Homagama • 12 perch • Water + electricity connected</p>
+        </div>
+      </div>
+
+      <div class="bg-offwhite rounded-[36px] p-5 md:p-7 text-charcoal max-h-[560px] overflow-y-auto">
+        <div class="flex gap-3 flex-wrap mb-6">
+          <button class="filter-chip active">Near Highway</button>
+          <button class="filter-chip">Water Tap Connected</button>
+          <button class="filter-chip">3-Phase Electricity</button>
+          <button class="filter-chip">Clear Deeds</button>
+        </div>
+
+        <div class="space-y-5">
+          <div class="feed-card">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=400&q=80" alt="">
+            <div>
+              <h3 class="serif text-xl font-bold">Emerald Valley Estate</h3>
+              <p class="text-muted font-medium text-sm">Homagama, Colombo</p>
+              <p class="font-black text-emeraldDeep mt-2">LKR 2.8M • 12 Perch</p>
+              <button class="btn-primary mt-3 px-5 py-2 rounded-full font-bold text-sm">View</button>
+            </div>
+          </div>
+          <div class="feed-card">
+            <img src="https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=400&q=80" alt="">
+            <div>
+              <h3 class="serif text-xl font-bold">Golden Ridge Plots</h3>
+              <p class="text-muted font-medium text-sm">Kadawatha, Gampaha</p>
+              <p class="font-black text-emeraldDeep mt-2">LKR 3.4M • 15 Perch</p>
+              <button class="btn-primary mt-3 px-5 py-2 rounded-full font-bold text-sm">View</button>
+            </div>
+          </div>
+          <div class="feed-card">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=400&q=80" alt="">
+            <div>
+              <h3 class="serif text-xl font-bold">Green Orchard Lands</h3>
+              <p class="text-muted font-medium text-sm">Kurunegala</p>
+              <p class="font-black text-emeraldDeep mt-2">LKR 1.9M • 20 Perch</p>
+              <button class="btn-primary mt-3 px-5 py-2 rounded-full font-bold text-sm">View</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="details" class="max-w-7xl mx-auto px-5 py-24">
+    <div class="grid lg:grid-cols-[1.25fr_.75fr] gap-8 items-start">
+      <div>
+        <p class="text-gold font-extrabold uppercase tracking-widest text-sm">Interactive Detail Page</p>
+        <h2 class="serif text-4xl md:text-6xl font-bold text-emeraldDeep mt-2">Emerald Valley Estate</h2>
+        <p class="text-muted mt-4 text-lg">A premium residential land scheme with verified deeds, planned infrastructure, and flexible payment support.</p>
+
+        <div class="mt-8 rounded-[36px] overflow-hidden shadow-premium relative">
+          <img id="mainPhoto" class="w-full h-[360px] md:h-[520px] object-cover" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80" alt="">
+          <div class="absolute top-5 left-5 bg-gold text-charcoal px-5 py-2 rounded-full font-black text-sm">Drone View</div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-3 mt-4">
+          <button class="thumb rounded-3xl overflow-hidden border-4 border-gold" data-img="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80"><img class="h-24 w-full object-cover" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=300&q=80"></button>
+          <button class="thumb rounded-3xl overflow-hidden border-4 border-transparent" data-img="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80"><img class="h-24 w-full object-cover" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=300&q=80"></button>
+          <button class="thumb rounded-3xl overflow-hidden border-4 border-transparent" data-img="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80"><img class="h-24 w-full object-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=300&q=80"></button>
+          <button class="thumb rounded-3xl overflow-hidden border-4 border-transparent" data-img="https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=1200&q=80"><img class="h-24 w-full object-cover" src="https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=300&q=80"></button>
+        </div>
+
+        <div class="mt-14">
+          <h3 class="serif text-4xl font-bold text-emeraldDeep">Interactive Master Plan</h3>
+          <p class="text-muted mt-3">Click an available green plot to view exact dimensions and reserve.</p>
+          <div class="glass rounded-[36px] p-5 md:p-8 mt-6 shadow-soft">
+            <div class="grid grid-cols-3 md:grid-cols-5 gap-3">
+              <button class="plot available rounded-2xl h-24" data-plot="A01" data-price="2800000" data-size="12 Perch">A01</button>
+              <button class="plot available rounded-2xl h-24" data-plot="A02" data-price="2950000" data-size="13 Perch">A02</button>
+              <button class="plot reserved rounded-2xl h-24">A03</button>
+              <button class="plot sold rounded-2xl h-24">A04</button>
+              <button class="plot available rounded-2xl h-24" data-plot="A05" data-price="3400000" data-size="15 Perch">A05</button>
+              <button class="plot sold rounded-2xl h-24">B01</button>
+              <button class="plot available rounded-2xl h-24" data-plot="B02" data-price="2600000" data-size="11 Perch">B02</button>
+              <button class="plot reserved rounded-2xl h-24">B03</button>
+              <button class="plot available rounded-2xl h-24" data-plot="B04" data-price="4100000" data-size="18 Perch">B04</button>
+              <button class="plot available rounded-2xl h-24" data-plot="B05" data-price="3200000" data-size="14 Perch">B05</button>
+            </div>
+            <div class="flex gap-5 flex-wrap mt-6 font-bold text-sm">
+              <span><span class="inline-block w-4 h-4 bg-[#2EAD5B] rounded-full mr-2"></span>Available</span>
+              <span><span class="inline-block w-4 h-4 bg-[#E6B800] rounded-full mr-2"></span>Reserved</span>
+              <span><span class="inline-block w-4 h-4 bg-[#D94B4B] rounded-full mr-2"></span>Sold</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:sticky lg:top-28 space-y-6">
+        <div class="glass rounded-[36px] p-7 shadow-premium">
+          <span class="bg-gold text-charcoal px-4 py-2 rounded-full text-xs font-black">Clear Deeds Verified</span>
+          <h3 class="serif text-3xl font-bold text-emeraldDeep mt-5">From LKR 2.8M</h3>
+          <p class="text-muted font-medium mt-2">12–20 perch plots available</p>
+          <div class="grid grid-cols-2 gap-3 mt-6 text-sm font-bold text-emeraldDeep">
+            <span>🛣 Roads</span><span>💧 Water</span><span>⚡ Power</span><span>🏙 Town</span>
+          </div>
+          <button class="btn-primary w-full mt-7 rounded-2xl py-4 font-extrabold">Reserve Now</button>
+          <button class="w-full mt-3 rounded-2xl py-4 font-extrabold border border-sage hover:bg-white transition">Book Site Visit</button>
+        </div>
+
+        <div class="glass rounded-[36px] p-7 shadow-soft">
+          <h3 class="serif text-3xl font-bold text-emeraldDeep">Installment Calculator</h3>
+          <label class="block mt-5 text-sm font-bold text-muted">Land Price</label>
+          <input id="landPrice" type="number" value="2800000" class="input">
+          <label class="block mt-4 text-sm font-bold text-muted">Down Payment</label>
+          <input id="downPayment" type="number" value="500000" class="input">
+          <label class="block mt-4 text-sm font-bold text-muted">Months</label>
+          <input id="months" type="number" value="36" class="input">
+          <button id="calcBtn" class="btn-gold w-full mt-5 rounded-2xl py-3 font-extrabold">Calculate</button>
+          <div class="mt-5 p-4 rounded-2xl bg-white/70">
+            <p class="text-muted font-bold text-sm">Estimated Monthly Installment</p>
+            <p id="monthlyOutput" class="text-2xl font-black text-emeraldDeep">LKR 63,889</p>
+          </div>
+        </div>
+
+        <div id="contact" class="glass rounded-[36px] p-7 shadow-soft">
+          <h3 class="serif text-3xl font-bold text-emeraldDeep">Verified Agent</h3>
+          <div class="flex items-center gap-4 mt-5">
+            <img class="w-16 h-16 rounded-full object-cover" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="">
+            <div>
+              <p class="font-black">Kasun Perera</p>
+              <p class="text-muted text-sm font-semibold">Senior Land Advisor</p>
+            </div>
+          </div>
+          <button class="btn-primary w-full mt-6 rounded-2xl py-3 font-extrabold">Call Agent</button>
+          <button class="btn-gold w-full mt-3 rounded-2xl py-3 font-extrabold">WhatsApp Chat</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-5 pb-28">
+    <div class="bg-emeraldDeep rounded-[40px] p-10 md:p-16 text-center text-white shadow-premium">
+      <h2 class="serif text-4xl md:text-6xl font-bold">Ready to reserve your future land?</h2>
+      <p class="max-w-2xl mx-auto mt-5 text-white/80 text-lg">Talk to a verified land advisor and get guidance on documents, payment plans, and site visits.</p>
+      <button class="btn-gold mt-8 px-9 py-4 rounded-full font-extrabold">Talk to an Advisor</button>
+    </div>
+  </section>
+
+  <footer class="bg-charcoal text-white py-10 px-5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-5">
+      <div>
+        <h3 class="serif text-3xl font-bold text-gold">TerraShop</h3>
+        <p class="text-white/60 mt-2">Premium land investments made simple.</p>
+      </div>
+      <p class="text-white/50">© 2026 TerraShop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden glass rounded-t-[28px] p-4 shadow-premium">
+    <div class="grid grid-cols-3 gap-3 text-sm font-extrabold">
+      <button class="btn-primary rounded-2xl py-3">Call</button>
+      <button class="btn-gold rounded-2xl py-3">WhatsApp</button>
+      <button class="bg-white rounded-2xl py-3 text-emeraldDeep">Visit</button>
+    </div>
+  </div>
+
+  <div id="plotModal" class="modal fixed inset-0 bg-black/60 z-[80] items-center justify-center px-5">
+    <div class="glass rounded-[36px] p-8 shadow-premium max-w-md w-full relative">
+      <button id="closeModal" class="absolute right-5 top-5 w-10 h-10 rounded-full bg-white font-black">×</button>
+      <span class="bg-[#2EAD5B] text-white px-4 py-2 rounded-full text-xs font-black">Available Plot</span>
+      <h3 class="serif text-4xl font-bold text-emeraldDeep mt-5">Plot <span id="modalPlot">A01</span></h3>
+      <div class="mt-5 space-y-3 font-semibold text-muted">
+        <p>Plot Size: <span id="modalSize" class="text-charcoal font-black">12 Perch</span></p>
+        <p>Total Price: <span id="modalPrice" class="text-charcoal font-black">LKR 2,800,000</span></p>
+        <p>Dimensions: <span class="text-charcoal font-black">40 ft × 82 ft</span></p>
+        <p>Reservation Fee: <span class="text-charcoal font-black">LKR 100,000</span></p>
+      </div>
+      <button class="btn-primary w-full mt-7 rounded-2xl py-4 font-extrabold">Reserve Now</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
